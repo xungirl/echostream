@@ -11,6 +11,7 @@ import Funnel from "./components/Funnel";
 import Echo from "./components/Echo";
 import Profile from "./components/Profile";
 import Hint from "./components/Hint";
+import Inside from "./components/Inside";
 import { TitleLangContext, hasEnglishTitles, type TitleLang } from "./titles";
 
 const HINT_KEY = "echostream-demo-hint-seen";
@@ -135,7 +136,7 @@ export default function DemoApp({ modelBase = "./model/" }: { modelBase?: string
 
   return (
     <TitleLangContext.Provider value={titleLang}>
-    <div className="demo">
+    <div className="demo" id="top">
       <header className="top">
         <a className="brand" href={REPO} aria-label="echostream on GitHub">
           <img src="./brand/icon.svg" alt="" width={40} height={40} />
@@ -226,6 +227,8 @@ export default function DemoApp({ modelBase = "./model/" }: { modelBase?: string
           </main>
         </>
       )}
+
+      <Inside />
 
       <p className="sr-only" aria-live="polite">
         {announce}
